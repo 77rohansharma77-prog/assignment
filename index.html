@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 Full Stack Development Portfolio</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #1a2a6c);
+            background-attachment: fixed;
+            color: #333;
+            padding-top: 60px;
+        }
+        
+        .navbar {
+            background-color: rgba(26, 42, 108, 0.95) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            margin-bottom: 50px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+        
+        .section {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+            padding: 15px 20px;
+        }
+        
+        .example-box {
+            background-color: var(--light-color);
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .example-box:before {
+            content: 'Example';
+            position: absolute;
+            top: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        
+        .btn-demo {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-demo:hover {
+            background-color: var(--accent-color);
+            transform: scale(1.05);
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .skill-badge {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .tech-icon {
+            font-size: 3rem;
+            margin: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .animation-box {
+            width: 100%;
+            height: 200px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .animate-item {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            position: absolute;
+            animation: move 4s infinite ease-in-out;
+        }
+        
+        @keyframes move {
+            0% { transform: translateX(-100px); }
+            50% { transform: translateX(100px); }
+            100% { transform: translateX(-100px); }
+        }
+        
+        .bootstrap-example {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .progress {
+            height: 25px;
+            margin: 15px 0;
+            border-radius: 12px;
+        }
+        
+        .progress-bar {
+            background-color: var(--secondary-color);
+        }
+        
+        .css-demo-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0,0,0,0.1);
+            border-radius: 50%;
+            border-top: 5px solid var(--accent-color);
+            animation: spin 1s linear infinite;
+        }
+        
+        .color-swatch {
+            width: 50px;
+            height: 30px;
+            display: inline-block;
+            margin: 5px;
+            border: 1px solid #ddd;
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+        
+        .toast {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+            Full Stack Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#fullstack">Full Stack</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#html">HTML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#css">CSS</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bootstrap">Bootstrap</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#javascript">JavaScript</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    
+    <div class="toast-container">
+        <div id="formToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="toast-header">
+                <strong class="me-auto">Form Submission</strong>
+                <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+            <div class="toast-body">
+                Form submitted successfully!
+            </div>
+        </div>
+    </div>
+   
+    <section class="hero">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Full Stack Development Portfolio</h1>
+            <p class="lead">Demonstrating proficiency in modern web development technologies</p>
+            <div class="mt-4">
+                <span class="skill-badge">HTML</span>
+                <span class="skill-badge">CSS</span>
+                <span class="skill-badge">JavaScript</span>
+                <span class="skill-badge">Bootstrap</span>
+                <span class="skill-badge">Frontend Development</span>
+                <span class="skill-badge">Backend Development</span>
+            </div>
+        </div>
+    </section>
+
+    
+    <div class="container">
+       
+        <section id="fullstack" class="section">
+            <h2 class="section-title">What is Full Stack Development?</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-layer-group me-2"></i>Full Stack Explained
+                        </div>
+                        <div class="card-body">
+                            <p>Full stack development refers to the development of both front-end (client side) and back-end (server side) portions of web applications.</p>
+                            
+                            <p>A full stack developer is proficient in:</p>
+                            <ul>
+                                <li><strong>Frontend:</strong> HTML, CSS, JavaScript, frameworks like React</li>
+                                <li><strong>Backend:</strong> Server languages like Python, Ruby, Java, PHP, Node.js</li>
+                                <li><strong>Database:</strong> SQL, MongoDB, database management</li>
+                                <li><strong>DevOps:</strong> Deployment, CI/CD, cloud services</li>
+                            </ul>
+                            
+                            <p>This portfolio demonstrates frontend skills using HTML, CSS, Bootstrap, and JavaScript.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-sitemap me-2"></i>Full Stack Architecture
+                        </div>
+                        <div class="card-body">
+                            <div class="text-center">
+                                <i class="fas fa-laptop tech-icon"></i>
+                                <i class="fas fa-arrow-right tech-icon"></i>
+                                <i class="fas fa-server tech-icon"></i>
+                                <i class="fas fa-arrow-right tech-icon"></i>
+                                <i class="fas fa-database tech-icon"></i>
+                            </div>
+                            
+                            <div class="progress mt-4">
+                                <div class="progress-bar" style="width: 30%">Client-Side (Frontend)</div>
+                            </div>
+                            
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 40%">Server-Side (Backend)</div>
+                            </div>
+                            
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 20%">Database</div>
+                            </div>
+                            
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 10%">DevOps</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-box mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Working Example: Technology Stack Visualization</h5>
+                <p>The interactive diagram below demonstrates the relationship between different components of a full stack application:</p>
+                
+                <div class="animation-box">
+                    <div class="animate-item"></div>
+                    <div class="animate-item" style="animation-delay: 0.5s; background-color: #3498db; width: 40px; height: 40px;"></div>
+                    <div class="animate-item" style="animation-delay: 1s; background-color: #2ecc71; width: 30px; height: 30px;"></div>
+                </div>
+                
+                <p class="mt-3">The moving circles represent data flow between the client (browser), server, and database in a typical web application.</p>
+                
+                <!-- Added code block to show how the visualization works -->
+                <h5 class="mt-4"><i class="fas fa-code me-2"></i>Implementation Code</h5>
+                <p>Here's the HTML and CSS code that powers this visualization:</p>
+                
+                <div class="code-block">
+/* HTML Structure */
+&lt;div class="animation-box"&gt;
+  &lt;div class="animate-item"&gt;&lt;/div&gt;
+  &lt;div class="animate-item" 
+       style="animation-delay: 0.5s; 
+              background-color: #3498db; 
+              width: 40px; 
+              height: 40px;"&gt;
+  &lt;/div&gt;
+  &lt;div class="animate-item" 
+       style="animation-delay: 1s; 
+              background-color: #2ecc71; 
+              width: 30px; 
+              height: 30px;"&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+/* CSS Styling */
+.animation-box {
+  width: 100%;
+  height: 200px;
+  background-color: var(--light-color);
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-item {
+  width: 50px;
+  height: 50px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  position: absolute;
+  animation: move 4s infinite ease-in-out;
+}
+
+@keyframes move {
+  0% { transform: translateX(-100px); }
+  50% { transform: translateX(100px); }
+  100% { transform: translateX(-100px); }
+}
+                </div>
+                <p class="mt-2">The animation uses CSS keyframes to create a smooth horizontal movement effect. Each circle has a different size, color, and animation delay to represent distinct data elements moving through the system.</p>
+            </div>
+        </section>
+
+        <div style="display:flex; flex-direction:column; align-items:center; margin:20px 0;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/8KaJRw-rfn8?si=bAbVhyzqbcGeeoQ0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%; border-radius:8px;"></iframe>
+            <small style="margin-top:8px; opacity:0.8; color:#ecf0f1;">Video: Full Stack Development overview</small>
+        </div>
+       
+        <section id="html" class="section">
+            <h2 class="section-title">HTML</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fab fa-html5 me-2"></i>HTML Fundamentals
+                        </div>
+                        <div class="card-body">
+                            <p>HTML (HyperText Markup Language) is the standard markup language for documents designed to be displayed in a web browser.</p>
+                            
+                            <p>Key HTML concepts:</p>
+                            <ul>
+                                <li>Document structure with semantic elements</li>
+                                <li>Forms and input elements</li>
+                                <li>Accessibility features</li>
+                                <li>Multimedia embedding (images, video)</li>
+                                <li>Hyperlinks and navigation</li>
+                            </ul>
+                            
+                            <p>Modern HTML5 introduced semantic elements like &lt;header&gt;, &lt;nav&gt;, &lt;section&gt;, and &lt;footer&gt; that improve document structure and accessibility.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            HTML Example
+                        </div>
+                        <div class="card-body">
+                            <h5>Contact Form</h5>
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Name</label>
+                                    <input type="text" class="form-control" id="name" placeholder="Enter your name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="3" placeholder="Your message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Submit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-box mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Working Example: Semantic HTML Structure</h5>
+                <p>This portfolio uses semantic HTML elements for better structure and accessibility:</p>
+                
+                <div class="code-block">
+&lt;body&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+  &lt;header class="hero"&gt;...&lt;/header&gt;
+  &lt;main&gt;
+    &lt;section id="fullstack"&gt;...&lt;/section&gt;
+    &lt;section id="html"&gt;...&lt;/section&gt;
+    &lt;section id="css"&gt;...&lt;/section&gt;
+    &lt;section id="bootstrap"&gt;...&lt;/section&gt;
+    &lt;section id="javascript"&gt;...&lt;/section&gt;
+  &lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+                </div>
+                
+                <p>This structure improves SEO, accessibility, and maintainability of the code.</p>
+            </div>
+        </section>
+
+        <div style="display:flex; flex-direction:column; align-items:center; margin:20px 0;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/bUEykHfMMnc?si=mwJnajs41SPNIb06" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%; border-radius:8px;"></iframe>
+            <small style="margin-top:8px; opacity:0.8; color:#ecf0f1">Video: HTML basics and semantic structure</small>
+        </div>
+        
+        <section id="css" class="section">
+            <h2 class="section-title">CSS</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fab fa-css3-alt me-2"></i>CSS Fundamentals
+                        </div>
+                        <div class="card-body">
+                            <p>CSS (Cascading Style Sheets) is a stylesheet language used to describe the presentation of a document written in HTML.</p>
+                            
+                            <p>Key CSS concepts:</p>
+                            <ul>
+                                <li>Selectors and specificity</li>
+                                <li>Box model (margin, border, padding)</li>
+                                <li>Layout techniques (Flexbox, Grid)</li>
+                                <li>Responsive design (media queries)</li>
+                                <li>Animations and transitions</li>
+                            </ul>
+                            
+                            <p>Modern CSS3 introduced features like variables, flexbox, grid, and advanced animations that enable complex layouts and effects.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-palette me-2"></i>CSS Example
+                        </div>
+                        <div class="card-body">
+                            <h5>Hover Effect Demonstration</h5>
+                            <div class="d-flex justify-content-around mt-4">
+                                <div class="css-demo-box bg-primary"></div>
+                                <div class="css-demo-box bg-success"></div>
+                                <div class="css-demo-box bg-warning"></div>
+                                <div class="css-demo-box bg-danger"></div>
+                            </div>
+                            
+                            <h5 class="mt-4">CSS Variables</h5>
+                            <div class="color-swatch" style="background-color: var(--primary-color);"></div>
+                            <div class="color-swatch" style="background-color: var(--secondary-color);"></div>
+                            <div class="color-swatch" style="background-color: var(--accent-color);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-box mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Working Example: CSS Animations</h5>
+                <p>The animation below is created purely with CSS:</p>
+                
+                <div class="animation-box">
+                    <div class="spinner"></div>
+                </div>
+                
+                <p class="mt-3">CSS Code:</p>
+                <div class="code-block">
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(0,0,0,0.1);
+  border-radius: 50%;
+  border-top: 5px solid var(--accent-color);
+  animation: spin 1s linear infinite;
+}
+                </div>
+            </div>
+        </section>
+
+        <div style="display:flex; flex-direction:column; align-items:center; margin:20px 0%;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/XPv4EeB0PJ8?si=3km-eKzqFZMdaLyZ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%; border-radius:8px;"></iframe>
+            <small style="margin-top:8px; opacity:0.8; color:#ecf0f1">Video: CSS fundamentals and animations</small>
+        </div>
+        
+        <section id="bootstrap" class="section">
+            <h2 class="section-title">Bootstrap Framework</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fab fa-bootstrap me-2"></i>Bootstrap Fundamentals
+                        </div>
+                        <div class="card-body">
+                            <p>Bootstrap is a free and open-source CSS framework directed at responsive, mobile-first front-end web development.</p>
+                            
+                            <p>Key features:</p>
+                            <ul>
+                                <li>Responsive grid system</li>
+                                <li>Pre-designed components (buttons, cards, modals)</li>
+                                <li>Utility classes for styling</li>
+                                <li>Extensive documentation</li>
+                                <li>Customizable with SASS</li>
+                            </ul>
+                            
+                            <p>This entire portfolio is built using Bootstrap 5, demonstrating its responsive layout capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-mobile-alt me-2"></i>Responsive Design
+                        </div>
+                        <div class="card-body">
+                            <p>Resize your browser window to see Bootstrap's responsive grid in action.</p>
+                            
+                            <div class="row text-center">
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-primary text-white mb-2">Column 1</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-success text-white mb-2">Column 2</div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="p-3 bg-warning text-dark mb-2">Column 3</div>
+                                </div>
+                            </div>
+                            
+                            <p class="mt-3">Bootstrap's grid system automatically adjusts columns based on screen size.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-box mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Working Example: Bootstrap Components</h5>
+                <p>This section demonstrates various Bootstrap components:</p>
+                
+                <div class="bootstrap-example">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5>Buttons</h5>
+                            <button class="btn btn-primary me-2">Primary</button>
+                            <button class="btn btn-secondary me-2">Secondary</button>
+                            <button class="btn btn-success me-2">Success</button>
+                            <button class="btn btn-danger me-2">Danger</button>
+                            
+                            <h5 class="mt-3">Alerts</h5>
+                            <div class="alert alert-primary">Primary alert</div>
+                            <div class="alert alert-success">Success alert</div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <h5>Accordion and Modal</h5>
+                            <div class="accordion" id="exampleAccordion">
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingOne">
+                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                            Accordion Item #1
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#exampleAccordion">
+                                        <div class="accordion-body">
+                                            This is a simple accordion example using Bootstrap 5.
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingTwo">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                            Accordion Item #2
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#exampleAccordion">
+                                        <div class="accordion-body">
+                                            Click the button below to open a Bootstrap modal.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="button" class="btn btn-primary mt-3" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                Open Modal
+                            </button>
+                            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="exampleModalLabel">Bootstrap Modal</h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            This is a working Bootstrap modal example.
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                            <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+           <h5 class="mt-4"><i class="fas fa-code me-2"></i>Implementation Code</h5>
+                <p>Here's the HTML code that powers the Bootstrap components:</p>
+                
+                <div class="code-block">
+&lt;!-- Buttons --&gt;
+&lt;button class="btn btn-primary me-2"&gt;Primary&lt;/button&gt;
+&lt;button class="btn btn-secondary me-2"&gt;Secondary&lt;/button&gt;
+&lt;button class="btn btn-success me-2"&gt;Success&lt;/button&gt;
+&lt;button class="btn btn-danger me-2"&gt;Danger&lt;/button&gt;
+
+&lt;!-- Alerts --&gt;
+&lt;div class="alert alert-primary"&gt;Primary alert&lt;/div&gt;
+&lt;div class="alert alert-success"&gt;Success alert&lt;/div&gt;
+
+&lt;!-- Accordion --&gt;
+&lt;div class="accordion" id="exampleAccordion"&gt;
+  &lt;div class="accordion-item"&gt;
+    &lt;h2 class="accordion-header" id="headingOne"&gt;
+      &lt;button class="accordion-button" type="button" 
+              data-bs-toggle="collapse" 
+              data-bs-target="#collapseOne"&gt;
+        Accordion Item #1
+      &lt;/button&gt;
+    &lt;/h2&gt;
+    &lt;div id="collapseOne" class="accordion-collapse collapse show"&gt;
+      &lt;div class="accordion-body"&gt;
+        Content for accordion item #1
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="accordion-item"&gt;
+    &lt;h2 class="accordion-header" id="headingTwo"&gt;
+      &lt;button class="accordion-button collapsed" type="button" 
+              data-bs-toggle="collapse" 
+              data-bs-target="#collapseTwo"&gt;
+        Accordion Item #2
+      &lt;/button&gt;
+    &lt;/h2&gt;
+    &lt;div id="collapseTwo" class="accordion-collapse collapse"&gt;
+      &lt;div class="accordion-body"&gt;
+        Content for accordion item #2
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Modal Trigger Button --&gt;
+&lt;button type="button" class="btn btn-primary" 
+        data-bs-toggle="modal" 
+        data-bs-target="#exampleModal"&gt;
+  Open Modal
+&lt;/button&gt;
+
+&lt;!-- Modal --&gt;
+&lt;div class="modal fade" id="exampleModal"&gt;
+  &lt;div class="modal-dialog"&gt;
+    &lt;div class="modal-content"&gt;
+      &lt;div class="modal-header"&gt;
+        &lt;h5 class="modal-title"&gt;Modal Title&lt;/h5&gt;
+        &lt;button type="button" class="btn-close" 
+                data-bs-dismiss="modal"&gt;&lt;/button&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-body"&gt;
+        &lt;p&gt;Modal content goes here&lt;/p&gt;
+      &lt;/div&gt;
+      &lt;div class="modal-footer"&gt;
+        &lt;button type="button" class="btn btn-secondary" 
+                data-bs-dismiss="modal"&gt;Close&lt;/button&gt;
+        &lt;button type="button" class="btn btn-primary"&gt;Save&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+                </div>
+                <p class="mt-2">Bootstrap components require proper HTML structure and specific classes to function correctly. JavaScript functionality is included in Bootstrap's core library.</p>
+            </div>
+        </section>
+            </div>
+        </section>
+
+        <div style="display:flex; flex-direction:column; align-items:center; margin:20px 0;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/MyCvTSjkD74?si=Tjg9q3fXJ46OX8fH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%; border-radius:8px;"></iframe>
+            <small style="margin-top:8px; opacity:0.8; color:#ecf0f1">Video: Bootstrap 5 responsive components and grid</small>
+        </div>
+        
+        <section id="javascript" class="section">
+            <h2 class="section-title">JavaScript</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fab fa-js me-2"></i>JavaScript Fundamentals
+                        </div>
+                        <div class="card-body">
+                            <p>JavaScript is a programming language that enables interactive web pages and is an essential part of web applications.</p>
+                            
+                            <p>Key concepts:</p>
+                            <ul>
+                                <li>DOM manipulation</li>
+                                <li>Event handling</li>
+                                <li>Asynchronous programming (Promises, async/await)</li>
+                                <li>ES6+ features (arrow functions, classes, modules)</li>
+                                <li>API integration (Fetch, AJAX)</li>
+                            </ul>
+                            
+                            <p>JavaScript allows developers to create dynamic content, control multimedia, animate images, and much more.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-calculator me-2"></i>Interactive Example
+                        </div>
+                        <div class="card-body">
+                            <h5>Simple Calculator</h5>
+                            <div class="mb-3">
+                                <input type="number" id="num1" class="form-control" placeholder="Enter first number">
+                            </div>
+                            <div class="mb-3">
+                                <input type="number" id="num2" class="form-control" placeholder="Enter second number">
+                            </div>
+                            <div class="btn-group">
+                                <button class="btn btn-outline-primary" onclick="calculate('add')">+</button>
+                                <button class="btn btn-outline-primary" onclick="calculate('subtract')">-</button>
+                                <button class="btn btn-outline-primary" onclick="calculate('multiply')">×</button>
+                                <button class="btn btn-outline-primary" onclick="calculate('divide')">÷</button>
+                            </div>
+                            <h4 class="mt-3">Result: <span id="result">0</span></h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="example-box mt-4">
+                <h5><i class="fas fa-lightbulb me-2"></i>Working Example: Interactive To-Do List</h5>
+                <p>This interactive to-do list demonstrates DOM manipulation with JavaScript:</p>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="input-group mb-3">
+                            <input type="text" id="taskInput" class="form-control" placeholder="Add a new task">
+                            <button class="btn btn-primary" onclick="addTask()">Add</button>
+                        </div>
+                        
+                        <ul id="taskList" class="list-group">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Create portfolio
+                                <span class="badge bg-danger" onclick="removeTask(this)">×</span>
+                            </li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                Learn JavaScript
+                                <span class="badge bg-danger" onclick="removeTask(this)">×</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="code-block">
+// JavaScript for adding tasks
+function addTask() {
+  const input = document.getElementById('taskInput');
+  const task = input.value.trim();
+  
+  if (task) {
+    const list = document.getElementById('taskList');
+    const li = document.createElement('li');
+    li.className = 'list-group-item d-flex justify-content-between align-items-center';
+    li.innerHTML = `${task} <span class="badge bg-danger" onclick="removeTask(this)">×</span>`;
+    list.appendChild(li);
+    input.value = '';
+  }
+}
+
+// Remove task function
+function removeTask(element) {
+  element.parentElement.remove();
+}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div style="display:flex; flex-direction:column; align-items:center; margin:20px 0;">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/upDLs1sn7g4?si=6tUqc1I2aiI6pyFm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="max-width:100%; border-radius:8px;"></iframe>
+        <small style="margin-top:8px; opacity:0.8; color:#ecf0f1">Video: JavaScript fundamentals</small>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <h3>CET138 Full Stack Development Portfolio</h3>
+            <p>This portfolio demonstrates proficiency in modern web development technologies</p>
+           
+            <p class="mt-4">&copy; 2025 Rohan Sharma (user id= bi95me). All rights reserved.</p>
+        </div>
+    </footer>
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+   
+    <script>
+        
+        const formToast = new bootstrap.Toast(document.getElementById('formToast'), {
+            autohide: true,
+            delay: 3000
+        });
+        
+        
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+          
+            formToast.show();
+            
+            
+            this.reset();
+        });
+        
+        
+        function calculate(operation) {
+            const num1 = parseFloat(document.getElementById('num1').value) || 0;
+            const num2 = parseFloat(document.getElementById('num2').value) || 0;
+            let result;
+            
+            switch(operation) {
+                case 'add':
+                    result = num1 + num2;
+                    break;
+                case 'subtract':
+                    result = num1 - num2;
+                    break;
+                case 'multiply':
+                    result = num1 * num2;
+                    break;
+                case 'divide':
+                    result = num2 !== 0 ? num1 / num2 : "Error: Division by zero";
+                    break;
+                default:
+                    result = "Invalid operation";
+            }
+            
+            document.getElementById('result').textContent = result;
+        }
+        
+        
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const task = input.value.trim();
+            
+            if (task) {
+                const list = document.getElementById('taskList');
+                const li = document.createElement('li');
+                li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                li.innerHTML = `${task} <span class="badge bg-danger" onclick="removeTask(this)">×</span>`;
+                list.appendChild(li);
+                input.value = '';
+            }
+        }
+        
+        function removeTask(element) {
+            element.parentElement.remove();
+        }
+        
+        
+        document.getElementById('taskInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addTask();
+            }
+        });
+        
+        
+        const demoBoxes = document.querySelectorAll('.css-demo-box');
+        demoBoxes.forEach(box => {
+            box.addEventListener('mouseover', function() {
+                this.style.transform = 'scale(1.2)';
+                this.style.borderRadius = '50%';
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            box.addEventListener('mouseout', function() {
+                this.style.transform = 'scale(1)';
+                this.style.borderRadius = '5px';
+            });
+        });
+    </script>
+</body>
+</html>
